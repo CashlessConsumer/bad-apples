@@ -1,0 +1,15 @@
+{
+  "name": "bad-apples",
+  "local_port": 54878,
+  "entrypoint": "bun run dev",
+  "publish": {
+    "label": "bad-apples",
+    "type": "http",
+    "entrypoint": "bun run prod",
+    "published_port": 53403,
+    "env": {
+      "NODE_ENV": "production",
+      "ZO_CLIENT_IDENTITY_TOKEN": "none"
+    }
+  }
+}
