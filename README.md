@@ -1,39 +1,55 @@
 # Bad Apples
 
-A searchable, source-anchored public record of police officers with documented misconduct, abuse of authority, and related incidents. Every entry cites public records — court orders, news reports, RTI responses, official documents.
+> A searchable, source-anchored public record of police officers with documented misconduct, abuse of authority, and related incidents.
 
-**Inspired by Aaron Swartz's Bad Apples project.** Public records are useless if buried in PDFs on obscure government sites. This aggregates them in a searchable, verifiable format. No claims are made beyond what the cited sources support. If a source has errors, correct the source.
+Inspired by [Aaron Swartz's Bad Apples project](http://www.aaronsw.com/weblog/badapples). Every entry cites public records — court orders, news reports, RTI responses, official documents.
 
-## Data Format
+**Live site:** https://bad-apples-cashlessconsumer.zocomputer.io
 
-Officers and jurisdictions live in `public/data/` as JSON:
+## Philosophy
 
-- `jurisdictions.json` — Police departments / regions
-- `officers.json` — Individual officer dossiers
+Public records are useless if buried in PDFs on obscure government sites. This aggregates them in a searchable, verifiable format. No claims are made beyond what the cited sources support. If a source has errors, correct the source.
 
-Schema is in `src/lib/types.ts`.
+## Structure
 
-## Adding an Officer
+```
+public/data/
+  jurisdictions.json   — Police jurisdictions (cities, states, forces)
+  officers.json        — Individual officer dossiers with allegations
+src/
+  lib/
+    types.ts           — TypeScript interfaces
+    data.ts            — Fetch + cache layer from JSON files
+  pages/
+    HomePage.tsx       — Jurisdiction listing
+    JurisdictionPage.tsx — Officers in a jurisdiction with search
+    OfficerPage.tsx    — Full dossier with service record + allegations
+  components/
+    Header.tsx         — App header with theme toggle
+    theme-provider.tsx  — Dark/light theme context
+```
 
-1. Add a jurisdiction entry to `public/data/jurisdictions.json` if it doesn't exist
-2. Add an officer entry to `public/data/officers.json`
-3. Every allegation must cite verifiable sources (URLs)
+## Contributing Data
 
-Fields:
-- `sources` — Array of `{ title, url, type, date?, publisher? }`. Types: `court_order`, `news_article`, `official_record`, `open_letter`, `rti_response`, `video`, `other`
-- `service_record.postings` — Array of `{ role, unit?, period, notes? }`
+Edit `public/data/officers.json` to add officers. Each officer entry is a self-contained dossier with:
+
+- **Service record** (postings, rank, cadence)
+- **Allegations** with typed categories, classification, and source links
+- **Media coverage** references
+
+All claims must link to verifiable public sources. To submit corrections, edit the JSON and open a PR on GitHub.
+
+## Tech
+
+- React + Vite + TypeScript
+- Tailwind CSS 4 (shadcn theme)
+- Hono server (Bun)
+- Data from static JSON files (no backend needed)
 
 ## Development
 
 ```bash
-bun install
-bun run dev     # Development server with hot reload
-bun run build   # Production build to dist/
+bun run dev     # Start dev server
+bun run build   # Production build
+bun run prod    # Build + serve production
 ```
-
-## Stack
-
-- React + TypeScript + Vite
-- Tailwind CSS + shadcn/ui
-- react-router-dom
-- Data: static JSON in `public/data/`

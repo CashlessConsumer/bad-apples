@@ -1,45 +1,55 @@
-# Bad Apples — Project Guide
+# Bad Apples
 
-## Purpose
+Police misconduct public record portal. Live at `bad-apples-cashlessconsumer.zocomputer.io`.
 
-Source-anchored public record of police misconduct officers. Generic by design — add any jurisdiction and officers via JSON data files.
+## Adding an officer
 
-## Architecture
-
-- **Data-first**: All officer/jurisdiction data lives in `public/data/` as static JSON (no database, no API). Edits to JSON are live on next page load (development) or rebuild (production).
-- **React SPA**: Simple 3-page app — Home (jurisdictions list) → Jurisdiction (officer list with search) → Officer (full dossier with service record, allegations, sources).
-- **No auth, no backend**: Files are fetched from `/data/*.json` at runtime. Data integrity is maintained via source citations.
-
-## Key Files
-
-| File | Purpose |
-|------|---------|
-| `public/data/jurisdictions.json` | Police departments / regions |
-| `public/data/officers.json` | Officer dossiers with allegations and sources |
-| `src/lib/types.ts` | TypeScript interfaces for all data shapes |
-| `src/lib/data.ts` | Data fetching with in-memory cache |
-| `src/pages/HomePage.tsx` | Jurisdiction grid with counts |
-| `src/pages/JurisdictionPage.tsx` | Filterable officer list for one jurisdiction |
-| `src/pages/OfficerPage.tsx` | Full officer dossier page |
-| `src/components/Header.tsx` | App header with theme toggle |
-
-## Adding Content
-
-1. Add jurisdiction to `jurisdictions.json` (use an existing entry as template)
-2. Add officer(s) to `officers.json` — each officer has `jurisdiction` field matching `id` in jurisdictions
-3. Every `allegation` must have `sources` array with verifiable URLs
+1. Add jurisdiction to `public/data/jurisdictions.json` if new
+2. Add officer entry to `public/data/officers.json`
+3. Each allegation must have `sources` with verifiable URLs
 4. Run `bun run build` to verify
 
-## Source Quality Standards
+## Officer data model
 
-- `court_order`: Direct link to judgment PDF or court site
-- `news_article`: Link to original publication (not aggregators)
-- `official_record`: Link to government document or RTI response
-- `open_letter`: Link to published open letter
-- `rti_response`: Link to published RTI response
-- `video`: Link to verifiable video evidence
+```ts
+interface Officer {
+  id: string;              // Unique ID
+  jurisdiction: string;    // References jurisdiction.id
+  name: string;            // Full name
+  rank: string;            // Current/last rank
+  slug: string;            // URL slug (unique within jurisdiction)
+  badge?: string;          // Badge number (if known)
+  batch?: number;          // IPS batch year
+  cadre?: string;          // IPS cadre
+  status: "active" | "suspended" | "retired" | "dismissed";
+  service_record: { start_year?, end_year?, postings[] };
+  allegations: Allegation[];
+  media_coverage?: SourceRef[];
+  last_updated: string;    // ISO date
+  notes?: string;          // Caveats, uncertainties
+}
+```
 
-Do NOT include sources that:
-- Require login/paywall to verify
-- Are from anonymous/untraceable social media posts
-- Cite other secondary sources without linking to the primary
+## Allegation types
+
+`custodial_violence`, `illegal_detention`, `abuse_of_authority`, `custodial_torture`, `extrajudicial_action`, `harassment`, `false_implication`, `evidence_tampering`, `assault`, `murder`, `sexual_assault`, `corruption`, `dereliction_of_duty`, `perjury`, `misconduct`
+
+## Status conventions
+
+- `documented` — confirmed via public records
+- `pending_investigation` — known allegation, outcome pending
+- `dismissed` — officially closed
+
+## Source priorities
+
+1. Court orders / judgments
+2. Official RTI responses
+3. News reports with named journalists
+4. Open letters with named signatories
+5. Video/Audio recordings
+
+## Routes
+
+- `/` — Jurisdiction listing with counts
+- `/:slug` — Officers in one jurisdiction (searchable)
+- `/:slug/:officerSlug` — Full officer dossier
