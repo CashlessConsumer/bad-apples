@@ -1,0 +1,18 @@
+[
+  {
+    "id": "delhi-police",
+    "name": "Delhi Police",
+    "short_name": "Delhi",
+    "slug": "delhi-police",
+    "country": "India",
+    "state": "Delhi",
+    "type": "state-police",
+    "description": "The Delhi Police is the primary law enforcement agency in the National Capital Territory of Delhi. As a Union Territory police force, it reports to the Ministry of Home Affairs, Government of India, rather than a state government. It is one of the largest metropolitan police forces in the world.",
+    "officer_count": 0,
+    "last_updated": "2026-07-23",
+    "sources": {
+      "Home Ministry": "https://www.mha.gov.in/",
+      "Delhi Police": "https://delhipolice.gov.in/"
+    }
+  }
+]

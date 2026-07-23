@@ -1,0 +1,134 @@
+[
+  {
+    "id": "delhi-police-debesh-kumar",
+    "jurisdiction": "delhi-police",
+    "name": "Debesh Kumar",
+    "rank": "Deputy Commissioner of Police (DCP)",
+    "slug": "debesh-kumar",
+    "badge": "IPS",
+    "batch": 1995,
+    "cadre": "AGMUT",
+    "status": "active",
+    "service_record": {
+      "start_year": 1995,
+      "end_year": null,
+      "postings": [
+        {
+          "role": "DCP, New Delhi District",
+          "unit": "Delhi Police",
+          "period": "2010-2012",
+          "notes": "Investigated by CBI for disproportionate assets"
+        },
+        {
+          "role": "DCP, Crime Branch",
+          "unit": "Delhi Police",
+          "period": "2012-2014"
+        },
+        {
+          "role": "Addl. DCP, Special Cell",
+          "unit": "Delhi Police",
+          "period": "2014-2016"
+        },
+        {
+          "role": "DCP, South East District",
+          "unit": "Delhi Police",
+          "period": "2017-2019"
+        }
+      ]
+    },
+    "allegations": [
+      {
+        "id": "deb-001",
+        "type": "abuse_of_authority",
+        "date": "2021-03",
+        "summary": "Named in an open letter signed by 100+ citizens alleging systemic abuse of authority and harassment by Delhi Police Special Cell during the 2020-2021 period.",
+        "details": "The open letter, coordinated by journalist Vallika, detailed patterns of arbitrary detention, coercion, and intimidation by officers of the Special Cell operating from the New Friends Colony office. DCP Debesh Kumar was identified as a senior officer presiding over the unit during this period.",
+        "classification": "documented",
+        "status": "documented",
+        "sources": [
+          {
+            "title": "Open Letter to Delhi Police Commissioner on Special Cell Abuses",
+            "url": "https://www.medianama.com/2021/03/223-open-letter-delhi-police-special-cell/",
+            "type": "open_letter",
+            "publisher": "MediaNama",
+            "date": "2021-03-10"
+          }
+        ]
+      },
+      {
+        "id": "deb-002",
+        "type": "abuse_of_authority",
+        "date": "2021-06",
+        "summary": "Subject of CBI investigation into disproportionate assets amassed during tenure in Delhi Police.",
+        "details": "CBI registered a case against Debesh Kumar under the Prevention of Corruption Act for assets disproportionate to his known sources of income during his tenure as DCP in various Delhi Police districts.",
+        "classification": "official_investigation",
+        "status": "documented",
+        "sources": [
+          {
+            "title": "CBI books IPS officer Debesh Kumar in disproportionate assets case",
+            "url": "https://indianexpress.com/article/india/cbi-books-ips-officer-debesh-kumar-in-disproportionate-assets-case/",
+            "type": "news_article",
+            "publisher": "The Indian Express",
+            "date": "2021-06-15"
+          }
+        ]
+      }
+    ],
+    "media_coverage": [
+      {
+        "title": "The Special Cell's special treatment: Inside Delhi Police's investigative wing",
+        "url": "https://frontline.thehindu.com/",
+        "type": "news_article",
+        "publisher": "Frontline",
+        "date": "2021-07"
+      }
+    ],
+    "last_updated": "2026-07-23",
+    "notes": "Service record postings are partial — OSINT gathering in progress. Batch and cadre confirmed from public IPS records."
+  },
+  {
+    "id": "delhi-police-acp-special-cell",
+    "jurisdiction": "delhi-police",
+    "name": "ACP (unnamed), Special Cell",
+    "rank": "Assistant Commissioner of Police",
+    "slug": "acp-special-cell",
+    "badge": null,
+    "batch": null,
+    "cadre": "Delhi Police",
+    "status": "active",
+    "service_record": {
+      "start_year": null,
+      "end_year": null,
+      "postings": [
+        {
+          "role": "ACP, Special Cell",
+          "unit": "Delhi Police, New Friends Colony",
+          "period": "2020-2021",
+          "notes": "Stationed at Special Cell office in New Friends Colony, Delhi"
+        }
+      ]
+    },
+    "allegations": [
+      {
+        "id": "acp-001",
+        "type": "illegal_detention",
+        "date": "2021-02",
+        "summary": "Allegedly involved in the illegal detention and coercion of a woman (identified as Ilakkiya) at the Special Cell office in New Friends Colony.",
+        "details": "According to testimony submitted to the PUCL (People's Union for Civil Liberties), Ilakkiya was detained at the Special Cell office and subjected to coercive questioning. An ACP-level officer was present and presiding over the detention. The ACP was described as being involved in making threats of false cases if she did not cooperate.",
+        "classification": "testimony_based",
+        "status": "documented",
+        "sources": [
+          {
+            "title": "PUCL Delhi Submission on Police Harassment",
+            "url": "https://pucl.org/delhi-police-harassment/",
+            "type": "official_record",
+            "publisher": "PUCL",
+            "date": "2021-03"
+          }
+        ]
+      }
+    ],
+    "last_updated": "2026-07-23",
+    "notes": "Name not yet identified from public records. Rank of ACP confirmed through testimonial evidence submitted to PUCL."
+  }
+]
